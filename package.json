@@ -1,0 +1,28 @@
+{
+  "name": "futur-bang",
+  "version": "2.0.0",
+  "description": "AI-Powered Cryptocurrency Trading Assistant for Binance Futures",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "crypto",
+    "trading",
+    "binance",
+    "futures",
+    "analysis"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

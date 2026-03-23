@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Futur-Bang-Futur Skem Bang</title>
+    <meta
+      name="description"
+      content="AI-powered cryptocurrency trading analysis with optimal risk-reward ratios for Binance Futures"
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+    <style>
+      :root {
+        --bg-primary: #0a0a0f;
+        --bg-secondary: #12121a;
+        --bg-tertiary: #1a1a27;
+        --bg-glass: rgba(26, 26, 39, 0.7);
+        --border-color: rgba(255, 255, 255, 0.08);
+        --border-glow: rgba(139, 92, 246, 0.3);
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --accent-primary: #8b5cf6;
+        --accent-secondary: #06b6d4;
+        --accent-gradient: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+        --success: #10b981;
+        --success-bg: rgba(16, 185, 129, 0.1);
+        --danger: #ef4444;
+        --danger-bg: rgba(239, 68, 68, 0.1);
+        --warning: #f59e0b;
+        --warning-bg: rgba(245, 158, 11, 0.1);
+        --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        --shadow-glow: 0 0 40px rgba(139, 92, 246, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Animated Background */
+      .bg-gradient {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      .bg-gradient::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+            ellipse at 20% 20%,
+            rgba(139, 92, 246, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 80% 80%,
+            rgba(6, 182, 212, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 50% 50%,
+            rgba(139, 92, 246, 0.05) 0%,
+            transparent 70%
+          );
+        animation: pulse 15s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1) rotate(0deg);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1) rotate(5deg);
+          opacity: 0.8;
+        }
+      }
+
+      /* Layout */
+      .app-container {
+        display: grid;
+        grid-template-columns: 320px 1fr 380px;
+        gap: 20px;
+        max-width: 1920px;
+        margin: 0 auto;
+        padding: 20px;
+        min-height: 100vh;
+      }
+
+      @media (max-width: 1400px) {
+        .app-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Glass Card */
+      .glass-card {
+        background: var(--bg-glass);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.3s ease;
+      }
+
+      .glass-card:hover {
+        border-color: var(--border-glow);
+        box-shadow: var(--shadow-lg), var(--shadow-glow);
+      }
+
+      /* Header */
+      .header {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo-icon {
+        width: 48px;
+        height: 48px;
+        background: var(--accent-gradient);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+      }
+
+      .logo-text {
+        font-size: 24px;
+        font-weight: 800;
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .logo-subtitle {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .status-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: var(--success-bg);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+        border-radius: 100px;
+        font-size: 13px;
+        color: var(--success);
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--success);
+        border-radius: 50%;
+        animation: blink 2s infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      /* Sidebar - Token Search */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+
+      .section-title i {
+        color: var(--accent-primary);
+      }
+
+      /* Search Input */
+      .search-container {
+        position: relative;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 14px 16px 14px 48px;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        color: var(--text-primary);
+        font-size: 15px;
+        font-family: inherit;
+        transition: all 0.3s ease;
+      }
+
+      .search-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--accent-primary);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+      }
+
+      /* Token List */
+      .token-list {
+        max-height: 500px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .token-list::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .token-list::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .token-list::-webkit-scrollbar-thumb {
+        background: var(--border-color);
+        border-radius: 3px;
+      }
+
+      .token-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        background: var(--bg-tertiary);
+        border: 1px solid transparent;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .token-item:hover {
+        background: rgba(139, 92, 246, 0.1);
+        border-color: var(--accent-primary);
+        transform: translateX(4px);
+      }
+
+      .token-item.active {
+        background: rgba(139, 92, 246, 0.15);
+        border-color: var(--accent-primary);
+      }
+
+      .token-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .token-icon {
+        width: 36px;
+        height: 36px;
+        background: var(--accent-gradient);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .token-name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .token-pair {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .token-price-change {
+        text-align: right;
+      }
+
+      .token-price {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .token-change {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+      }
+
+      .token-change.positive {
+        color: var(--success);
+      }
+
+      .token-change.negative {
+        color: var(--danger);
+      }
+
+      /* Main Content */
+      .main-content {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* Analysis Section */
+      .analysis-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .selected-token {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .selected-token-icon {
+        width: 56px;
+        height: 56px;
+        background: var(--accent-gradient);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 18px;
+        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+      }
+
+      .selected-token-info h2 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .selected-token-price {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .current-price {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .price-badge {
+        padding: 4px 12px;
+        border-radius: 100px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .price-badge.positive {
+        background: var(--success-bg);
+        color: var(--success);
+      }
+
+      .price-badge.negative {
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      /* Interval Selector */
+      .interval-selector {
+        display: flex;
+        gap: 8px;
+        padding: 4px;
+        background: var(--bg-tertiary);
+        border-radius: 12px;
+      }
+
+      .interval-btn {
+        padding: 10px 20px;
+        background: transparent;
+        border: none;
+        border-radius: 10px;
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .interval-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .interval-btn.active {
+        background: var(--accent-gradient);
+        color: white;
+        box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+      }
+
+      /* Signal Card */
+      .signal-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .signal-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+      }
+
+      .signal-card.buy::before {
+        background: var(--success);
+        box-shadow: 0 0 20px var(--success);
+      }
+
+      .signal-card.sell::before {
+        background: var(--danger);
+        box-shadow: 0 0 20px var(--danger);
+      }
+
+      .signal-card.neutral::before {
+        background: var(--warning);
+        box-shadow: 0 0 20px var(--warning);
+      }
+
+      .signal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+
+      .signal-type {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .signal-badge {
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .signal-badge.buy {
+        background: var(--success-bg);
+        color: var(--success);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+      }
+
+      .signal-badge.sell {
+        background: var(--danger-bg);
+        color: var(--danger);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+      }
+
+      .signal-badge.neutral {
+        background: var(--warning-bg);
+        color: var(--warning);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+
+      .confidence-meter {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+      }
+
+      .confidence-label {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .confidence-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 32px;
+        font-weight: 700;
+        background: var(--accent-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Trade Levels */
+      .trade-levels {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .level-card {
+        padding: 20px;
+        background: var(--bg-tertiary);
+        border-radius: 14px;
+        text-align: center;
+      }
+
+      .level-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+
+      .level-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .level-card.entry .level-value {
+        color: var(--accent-secondary);
+      }
+
+      .level-card.sl .level-value {
+        color: var(--danger);
+      }
+
+      .level-card.tp .level-value {
+        color: var(--success);
+      }
+
+      .level-percent {
+        font-size: 12px;
+        margin-top: 6px;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* Risk Reward Bar */
+      .rr-section {
+        padding: 20px;
+        background: var(--bg-tertiary);
+        border-radius: 14px;
+        margin-bottom: 24px;
+      }
+
+      .rr-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      .rr-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .rr-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--success);
+      }
+
+      .rr-bar {
+        height: 12px;
+        background: var(--bg-secondary);
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+      }
+
+      .rr-loss {
+        background: var(--danger);
+        height: 100%;
+        transition: width 0.5s ease;
+      }
+
+      .rr-profit {
+        background: var(--success);
+        height: 100%;
+        transition: width 0.5s ease;
+      }
+
+      .rr-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-size: 12px;
+      }
+
+      .rr-labels span:first-child {
+        color: var(--danger);
+      }
+
+      .rr-labels span:last-child {
+        color: var(--success);
+      }
+
+      /* Reasons */
+      .reasons-section {
+        margin-top: 8px;
+      }
+
+      .reasons-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .reasons-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .reason-tag {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        background: rgba(139, 92, 246, 0.1);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        border-radius: 8px;
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      /* Indicators Grid */
+      .indicators-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+      }
+
+      .indicator-card {
+        padding: 16px;
+        background: var(--bg-tertiary);
+        border-radius: 12px;
+        text-align: center;
+      }
+
+      .indicator-name {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+
+      .indicator-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--accent-secondary);
+      }
+
+      /* Chat Section */
+      .chat-section {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 8px 0;
+        max-height: 400px;
+      }
+
+      .chat-message {
+        padding: 14px 18px;
+        border-radius: 16px;
+        font-size: 14px;
+        line-height: 1.6;
+        max-width: 90%;
+      }
+
+      .chat-message.bot {
+        background: var(--bg-tertiary);
+        border-bottom-left-radius: 6px;
+        align-self: flex-start;
+      }
+
+      .chat-message.user {
+        background: var(--accent-gradient);
+        border-bottom-right-radius: 6px;
+        align-self: flex-end;
+      }
+
+      .chat-input-container {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .chat-input {
+        flex: 1;
+        padding: 14px 18px;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        color: var(--text-primary);
+        font-size: 14px;
+        font-family: inherit;
+      }
+
+      .chat-input:focus {
+        outline: none;
+        border-color: var(--accent-primary);
+      }
+
+      .chat-send-btn {
+        padding: 14px 20px;
+        background: var(--accent-gradient);
+        border: none;
+        border-radius: 14px;
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+      }
+
+      .chat-send-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+      }
+
+      /* Quick Actions */
+      .quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .quick-action {
+        padding: 8px 14px;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .quick-action:hover {
+        border-color: var(--accent-primary);
+        color: var(--accent-primary);
+      }
+
+      /* Recommendations Panel */
+      .recommendations-panel {
+        margin-top: 20px;
+      }
+
+      .rec-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px;
+        background: var(--bg-tertiary);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        border-left: 3px solid;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .rec-item.buy {
+        border-left-color: var(--success);
+      }
+
+      .rec-item.sell {
+        border-left-color: var(--danger);
+      }
+
+      .rec-item:hover {
+        transform: translateX(4px);
+      }
+
+      .rec-info {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .rec-icon {
+        width: 42px;
+        height: 42px;
+        background: var(--accent-gradient);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .rec-details h4 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .rec-details span {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .rec-stats {
+        text-align: right;
+      }
+
+      .rec-rr {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--success);
+      }
+
+      .rec-confidence {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      /* Scan Button */
+      .scan-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        padding: 16px 24px;
+        background: var(--accent-gradient);
+        border: none;
+        border-radius: 14px;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+      }
+
+      .scan-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(139, 92, 246, 0.4);
+      }
+
+      .scan-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .scan-btn.loading i {
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Loading States */
+      .skeleton {
+        background: linear-gradient(
+          90deg,
+          var(--bg-tertiary) 25%,
+          var(--bg-secondary) 50%,
+          var(--bg-tertiary) 75%
+        );
+        background-size: 200% 100%;
+        animation: skeleton 1.5s infinite;
+        border-radius: 8px;
+      }
+
+      @keyframes skeleton {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      /* Empty State */
+      .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      .empty-state i {
+        color: var(--text-muted);
+        margin-bottom: 20px;
+      }
+
+      .empty-state h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .empty-state p {
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      /* Toast Notification */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        padding: 16px 24px;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: var(--shadow-lg);
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .toast.success {
+        border-left: 3px solid var(--success);
+      }
+
+      .toast.error {
+        border-left: 3px solid var(--danger);
+      }
+
+      /* Chart Section */
+      .chart-section {
+        padding: 20px;
+      }
+
+      .chart-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .chart-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .chart-interval-selector {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        background: var(--bg-tertiary);
+        border-radius: 10px;
+      }
+
+      .chart-interval-btn {
+        padding: 8px 14px;
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .chart-interval-btn:hover {
+        color: var(--text-primary);
+        background: rgba(139, 92, 246, 0.1);
+      }
+
+      .chart-interval-btn.active {
+        background: var(--accent-gradient);
+        color: white;
+        box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+      }
+
+      .chart-container {
+        width: 100%;
+        height: 400px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+      }
+
+      .chart-container iframe {
+        border-radius: 12px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1400px) {
+        .header {
+          flex-direction: column;
+          gap: 16px;
+          text-align: center;
+        }
+
+        .sidebar,
+        .chat-panel {
+          order: 2;
+        }
+
+        .main-content {
+          order: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header glass-card">
+        <div class="logo">
+          <div class="logo-icon">
+            <i
+              data-lucide="rocket"
+              style="width: 24px; height: 24px; color: white"
+            ></i>
+          </div>
+          <div>
+            <div class="logo-text">Futur-Bang-Futur</div>
+            <div class="logo-subtitle">Skem BANG!</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="status-badge">
+            <div class="status-dot"></div>
+            <span>Binance Futures Connected</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Sidebar - Token Search -->
+      <aside class="sidebar glass-card">
+        <div>
+          <div class="section-title">
+            <i data-lucide="search" style="width: 16px; height: 16px"></i>
+            Cari Token
+          </div>
+          <div class="search-container">
+            <i
+              data-lucide="search"
+              class="search-icon"
+              style="width: 18px; height: 18px"
+            ></i>
+            <input
+              type="text"
+              id="tokenSearch"
+              class="search-input"
+              placeholder="Cari token (BTC, ETH, SOL...)"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <i data-lucide="trending-up" style="width: 16px; height: 16px"></i>
+            Top Tokens
+          </div>
+          <div id="tokenList" class="token-list">
+            <div class="skeleton" style="height: 60px"></div>
+            <div class="skeleton" style="height: 60px"></div>
+            <div class="skeleton" style="height: 60px"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+               
+        <section id="analysisSection" class="glass-card">
+          <div class="empty-state">
+            <i data-lucide="bar-chart-3" style="width: 64px; height: 64px"></i>
+            <h3>Pilih Token untuk Dianalisis</h3>
+            <p>
+              Pilih token dari daftar atau gunakan pencarian untuk memulai
+              analisis
+            </p>
+          </div>
+        </section>
+
+        <!-- Indicators Card -->
+        <section
+          id="indicatorsSection"
+          class="glass-card"
+          style="display: none"
+        >
+          <div class="section-title">
+            <i data-lucide="activity" style="width: 16px; height: 16px"></i>
+            Technical Indicators
+          </div>
+          <div id="indicatorsGrid" class="indicators-grid"></div>
+        </section>
+
+        <!-- TradingView Chart Section -->
+        <section id="chartSection" class="glass-card chart-section">
+          <div class="chart-header">
+            <div class="section-title">
+              <i data-lucide="candlestick-chart" style="width: 16px; height: 16px"></i>
+              <span id="chartTitle">Live Chart - BTC/USDT</span>
+            </div>
+            <div class="chart-controls">
+              <div class="chart-interval-selector">
+                <button class="chart-interval-btn active" data-interval="1" onclick="changeChartInterval('1')">1m</button>
+                <button class="chart-interval-btn" data-interval="5" onclick="changeChartInterval('5')">5m</button>
+                <button class="chart-interval-btn" data-interval="15" onclick="changeChartInterval('15')">15m</button>
+                <button class="chart-interval-btn" data-interval="60" onclick="changeChartInterval('60')">1H</button>
+                <button class="chart-interval-btn" data-interval="240" onclick="changeChartInterval('240')">4H</button>
+                <button class="chart-interval-btn" data-interval="D" onclick="changeChartInterval('D')">1D</button>
+              </div>
+            </div>
+          </div>
+          <div id="tradingview_widget" class="chart-container"></div>
+        </section>
+        <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+      </main>
+
+      
+
+      <!-- Chat Panel -->
+      <aside class="chat-panel glass-card">
+        <div class="section-title">
+          <i data-lucide="message-circle" style="width: 16px; height: 16px"></i>
+          Smart Assistant
+        </div>
+
+        <div class="chat-section">
+          <div id="chatMessages" class="chat-messages">
+            <div class="chat-message bot">
+              👋 Halo! Saya adalah asisten trading Anda. Saya bisa membantu Anda
+              menemukan peluang trading terbaik dengan rasio risiko yang sangat
+              rendah.
+            </div>
+            <div class="chat-message bot">
+              Gunakan tombol di bawah untuk scan sinyal terbaik atau ketik
+              pertanyaan Anda!
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button
+              class="quick-action"
+              onclick="sendQuickMessage('saran token terbaik')"
+            >
+              🎯 Saran Entry
+            </button>
+            <button
+              class="quick-action"
+              onclick="sendQuickMessage('strategi trading')"
+            >
+              📈 Strategi
+            </button>
+            <button
+              class="quick-action"
+              onclick="sendQuickMessage('manajemen risiko')"
+            >
+              📉 Risk Management
+            </button>
+          </div>
+
+          <div class="chat-input-container">
+            <input
+              type="text"
+              id="chatInput"
+              class="chat-input"
+              placeholder="Ketik pesan..."
+              onkeypress="handleChatKeypress(event)"
+            />
+            <button class="chat-send-btn" onclick="sendChatMessage()">
+              <i data-lucide="send" style="width: 20px; height: 20px"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations-panel">
+          <button id="scanBtn" class="scan-btn" onclick="scanBestSignals()">
+            <i data-lucide="radar" style="width: 20px; height: 20px"></i>
+            Scan Sinyal Terbaik
+          </button>
+          <div id="recommendationsList" style="margin-top: 16px"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+      // Initialize Lucide icons
+      lucide.createIcons();
+
+      // State
+      let allTokens = [];
+      let selectedToken = null;
+      let selectedInterval = "15m";
+      let isScanning = false;
+      
+      // TradingView Chart State
+      let currentChartSymbol = "BINANCE:BTCUSDT";
+      let currentChartInterval = "5";
+      let tvWidget = null;
+
+      // Initialize TradingView Widget
+      function initTradingViewWidget(symbol = "BTCUSDT", interval = "5") {
+        const container = document.getElementById("tradingview_widget");
+        if (!container) return;
+        
+        // Clear previous widget
+        container.innerHTML = "";
+        
+        // Format symbol for TradingView (Binance format)
+        const formattedSymbol = `BINANCE:${symbol}`;
+        currentChartSymbol = formattedSymbol;
+        currentChartInterval = interval;
+        
+        // Update chart title
+        const chartTitle = document.getElementById("chartTitle");
+        if (chartTitle) {
+          chartTitle.textContent = `Live Chart - ${symbol.replace("USDT", "/USDT")}`;
+        }
+        
+        try {
+          tvWidget = new TradingView.widget({
+            "autosize": true,
+            "symbol": formattedSymbol,
+            "interval": interval,
+            "timezone": "Asia/Jakarta",
+            "theme": "dark",
+            "style": "1",
+            "locale": "id",
+            "toolbar_bg": "#1a1a27",
+            "enable_publishing": false,
+            "hide_top_toolbar": false,
+            "hide_legend": false,
+            "save_image": true,
+            "container_id": "tradingview_widget",
+            "hide_volume": false,
+            "studies": ["RSI@tv-basicstudies", "MAExp@tv-basicstudies"],
+            "show_popup_button": true,
+            "popup_width": "1000",
+            "popup_height": "650"
+          });
+        } catch (err) {
+          console.error("Error initializing TradingView widget:", err);
+        }
+      }
+      
+      // Update chart symbol when token is selected
+      function updateChartSymbol(symbol) {
+        if (!symbol) return;
+        initTradingViewWidget(symbol, currentChartInterval);
+      }
+      
+      // Change chart interval
+      function changeChartInterval(interval) {
+        // Update active button
+        document.querySelectorAll(".chart-interval-btn").forEach(btn => {
+          btn.classList.remove("active");
+          if (btn.dataset.interval === interval) {
+            btn.classList.add("active");
+          }
+        });
+        
+        currentChartInterval = interval;
+        
+        // Re-init widget with new interval
+        const symbol = selectedToken || "BTCUSDT";
+        initTradingViewWidget(symbol, interval);
+      }
+
+      // Initialize app
+      document.addEventListener("DOMContentLoaded", async () => {
+        await loadTokens();
+        
+        // Initialize TradingView chart
+        initTradingViewWidget("BTCUSDT", "5");
+
+        // Auto scan on load
+        setTimeout(() => scanBestSignals(), 1000);
+      });
+
+      // Load tokens from API
+      async function loadTokens() {
+        try {
+          const res = await fetch("/api/top-pairs?limit=100");
+          const data = await res.json();
+          allTokens = data;
+          renderTokenList(data.slice(0, 20));
+        } catch (err) {
+          console.error("Error loading tokens:", err);
+          showToast("Gagal memuat daftar token", "error");
+        }
+      }
+
+      // Render token list
+      function renderTokenList(tokens) {
+        const container = document.getElementById("tokenList");
+
+        if (!tokens.length) {
+          container.innerHTML = `
+          <div class="empty-state">
+            <p>Tidak ada token ditemukan</p>
+          </div>
+        `;
+          return;
+        }
+
+        container.innerHTML = tokens
+          .map((token) => {
+            const symbol = token.symbol.replace("USDT", "");
+            const changeClass =
+              token.priceChangePercent >= 0 ? "positive" : "negative";
+            const changeSign = token.priceChangePercent >= 0 ? "+" : "";
+
+            return `
+          <div class="token-item ${
+            selectedToken === token.symbol ? "active" : ""
+          }" 
+               onclick="selectToken('${token.symbol}')">
+            <div class="token-info">
+              <div class="token-icon">${symbol.substring(0, 3)}</div>
+              <div>
+                <div class="token-name">${symbol}</div>
+                <div class="token-pair">PERP</div>
+              </div>
+            </div>
+            <div class="token-price-change">
+              <div class="token-price">$${formatPrice(token.lastPrice)}</div>
+              <div class="token-change ${changeClass}">${changeSign}${token.priceChangePercent.toFixed(
+              2
+            )}%</div>
+            </div>
+          </div>
+        `;
+          })
+          .join("");
+      }
+
+      // Search tokens
+      document.getElementById("tokenSearch").addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = allTokens.filter(
+          (t) =>
+            t.symbol.toLowerCase().includes(query) ||
+            t.symbol.replace("USDT", "").toLowerCase().includes(query)
+        );
+        renderTokenList(filtered.slice(0, 30));
+      });
+
+      // Select token
+      async function selectToken(symbol) {
+        selectedToken = symbol;
+
+        // Update active state
+        document.querySelectorAll(".token-item").forEach((item) => {
+          item.classList.remove("active");
+          if (item.onclick.toString().includes(symbol)) {
+            item.classList.add("active");
+          }
+        });
+
+        // Update TradingView chart to show selected token
+        updateChartSymbol(symbol);
+
+        await analyzeToken(symbol, selectedInterval);
+      }
+
+      // Analyze token
+      async function analyzeToken(symbol, interval) {
+        const section = document.getElementById("analysisSection");
+        const indicatorsSection = document.getElementById("indicatorsSection");
+
+        // Show loading
+        section.innerHTML = `
+        <div class="analysis-header">
+          <div class="skeleton" style="width: 200px; height: 56px;"></div>
+          <div class="skeleton" style="width: 300px; height: 44px;"></div>
+        </div>
+        <div class="skeleton" style="height: 200px; margin-bottom: 20px;"></div>
+        <div class="skeleton" style="height: 100px;"></div>
+      `;
+
+        try {
+          const res = await fetch(`/api/analyze/${symbol}/${interval}`);
+          const data = await res.json();
+
+          if (data.error) {
+            throw new Error(data.error);
+          }
+
+          renderAnalysis(data);
+          renderIndicators(data);
+          indicatorsSection.style.display = "block";
+        } catch (err) {
+          console.error("Analysis error:", err);
+          section.innerHTML = `
+          <div class="empty-state">
+            <i data-lucide="alert-circle" style="width: 64px; height: 64px; color: var(--danger);"></i>
+            <h3>Gagal Menganalisis</h3>
+            <p>${err.message}</p>
+          </div>
+        `;
+          lucide.createIcons();
+        }
+      }
+
+      // Render analysis
+      function renderAnalysis(data) {
+        const section = document.getElementById("analysisSection");
+        const rec = data.recommendation;
+        const signalClass = rec.signal.toLowerCase();
+        const priceChangeClass =
+          data.ticker.priceChangePercent >= 0 ? "positive" : "negative";
+        const priceChangeSign = data.ticker.priceChangePercent >= 0 ? "+" : "";
+        const symbol = data.symbol.replace("USDT", "");
+
+        // Calculate RR bar widths
+        const totalPercent = rec.profitPercent + rec.lossPercent || 1;
+        const lossWidth = (rec.lossPercent / totalPercent) * 100;
+        const profitWidth = (rec.profitPercent / totalPercent) * 100;
+
+        section.innerHTML = `
+        <div class="analysis-header">
+          <div class="selected-token">
+            <div class="selected-token-icon">${symbol.substring(0, 3)}</div>
+            <div class="selected-token-info">
+              <h2>${symbol}</h2>
+              <div class="selected-token-price">
+                <span class="current-price">$${formatPrice(
+                  data.currentPrice
+                )}</span>
+                <span class="price-badge ${priceChangeClass}">${priceChangeSign}${data.ticker.priceChangePercent.toFixed(
+          2
+        )}%</span>
+              </div>
+            </div>
+          </div>
+          <div class="interval-selector">
+            <button class="interval-btn ${
+              selectedInterval === "5m" ? "active" : ""
+            }" onclick="changeInterval('5m')">5m</button>
+            <button class="interval-btn ${
+              selectedInterval === "15m" ? "active" : ""
+            }" onclick="changeInterval('15m')">15m</button>
+            <button class="interval-btn ${
+              selectedInterval === "1h" ? "active" : ""
+            }" onclick="changeInterval('1h')">1h</button>
+            <button class="interval-btn ${
+              selectedInterval === "4h" ? "active" : ""
+            }" onclick="changeInterval('4h')">4h</button>
+          </div>
+        </div>
+
+        <div class="signal-card ${signalClass}">
+          <div class="signal-header">
+            <div class="signal-type">
+              <span class="signal-badge ${signalClass}">
+                ${
+                  rec.signal === "BUY"
+                    ? "🚀 LONG"
+                    : rec.signal === "SELL"
+                    ? "📉 SHORT"
+                    : "⏸️ WAIT"
+                }
+              </span>
+              <span style="color: var(--text-muted); font-size: 13px;">
+                Strategy: ${rec.strategy.toUpperCase()}
+              </span>
+            </div>
+            <div class="confidence-meter">
+              <span class="confidence-label">Confidence</span>
+              <span class="confidence-value">${rec.confidence}%</span>
+            </div>
+          </div>
+
+          ${
+            rec.signal !== "NEUTRAL"
+              ? `
+            <div class="trade-levels">
+              <div class="level-card entry">
+                <div class="level-label">
+                  <i data-lucide="log-in" style="width: 14px; height: 14px;"></i>
+                  Entry
+                </div>
+                <div class="level-value">$${formatPrice(rec.entry)}</div>
+              </div>
+              <div class="level-card sl">
+                <div class="level-label">
+                  <i data-lucide="shield-x" style="width: 14px; height: 14px;"></i>
+                  Stop Loss
+                </div>
+                <div class="level-value">$${formatPrice(rec.sl)}</div>
+                <div class="level-percent" style="color: var(--danger);">-${
+                  rec.lossPercent
+                }%</div>
+              </div>
+              <div class="level-card tp">
+                <div class="level-label">
+                  <i data-lucide="trophy" style="width: 14px; height: 14px;"></i>
+                  Take Profit
+                </div>
+                <div class="level-value">$${formatPrice(rec.tp)}</div>
+                <div class="level-percent" style="color: var(--success);">+${
+                  rec.profitPercent
+                }%</div>
+              </div>
+            </div>
+
+            <div class="rr-section">
+              <div class="rr-header">
+                <div class="rr-title">
+                  <i data-lucide="scale" style="width: 18px; height: 18px; color: var(--accent-primary);"></i>
+                  Risk:Reward Ratio
+                </div>
+                <div class="rr-value">1:${rec.riskRewardRatio}</div>
+              </div>
+              <div class="rr-bar">
+                <div class="rr-loss" style="width: ${lossWidth}%;"></div>
+                <div class="rr-profit" style="width: ${profitWidth}%;"></div>
+              </div>
+              <div class="rr-labels">
+                <span>Risk: ${rec.lossPercent}%</span>
+                <span>Reward: ${rec.profitPercent}%</span>
+              </div>
+            </div>
+          `
+              : ""
+          }
+
+          <div class="reasons-section">
+            <div class="reasons-title">
+              <i data-lucide="lightbulb" style="width: 16px; height: 16px; color: var(--warning);"></i>
+              Alasan Analisis
+            </div>
+            <div class="reasons-list">
+              ${rec.reason
+                .map(
+                  (r) => `
+                <div class="reason-tag">
+                  <i data-lucide="check-circle" style="width: 14px; height: 14px; color: var(--success);"></i>
+                  ${r}
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+        lucide.createIcons();
+      }
+
+      // Render indicators
+      function renderIndicators(data) {
+        const grid = document.getElementById("indicatorsGrid");
+        const analysis =
+          data.scalping.confidence > data.swing.confidence
+            ? data.scalping
+            : data.swing;
+        const indicators = analysis.indicators;
+
+        if (!indicators) {
+          grid.innerHTML =
+            '<p style="color: var(--text-muted);">Indikator tidak tersedia</p>';
+          return;
+        }
+
+        let html = "";
+
+        if (indicators.rsi !== undefined) {
+          const rsiColor =
+            analysis.rsi > 70
+              ? "var(--danger)"
+              : analysis.rsi < 30
+              ? "var(--success)"
+              : "var(--accent-secondary)";
+          html += `
+          <div class="indicator-card">
+            <div class="indicator-name">RSI (14)</div>
+            <div class="indicator-value" style="color: ${rsiColor};">${analysis.rsi}</div>
+          </div>
+        `;
+        }
+
+        if (indicators.adx !== undefined) {
+          html += `
+          <div class="indicator-card">
+            <div class="indicator-name">ADX</div>
+            <div class="indicator-value">${indicators.adx}</div>
+          </div>
+        `;
+        }
+
+        if (indicators.macd) {
+          html += `
+          <div class="indicator-card">
+            <div class="indicator-name">MACD</div>
+            <div class="indicator-value" style="color: ${
+              indicators.macd.histogram > 0 ? "var(--success)" : "var(--danger)"
+            };">
+              ${
+                indicators.macd.histogram > 0 ? "+" : ""
+              }${indicators.macd.histogram.toFixed(4)}
+            </div>
+          </div>
+        `;
+        }
+
+        if (indicators.ema9) {
+          html += `
+          <div class="indicator-card">
+            <div class="indicator-name">EMA 9</div>
+            <div class="indicator-value">$${formatPrice(indicators.ema9)}</div>
+          </div>
+        `;
+        }
+
+        if (indicators.ema21) {
+          html += `
+          <div class="indicator-card">
+            <div class="indicator-name">EMA 21</div>
+            <div class="indicator-value">$${formatPrice(indicators.ema21)}</div>
+          </div>
+        `;
+        }
+
+        if (indicators.bb && indicators.bb.upper) {
+          html += `
+          <div class="indicator-card">
+            <div class="indicator-name">BB Upper</div>
+            <div class="indicator-value">$${formatPrice(
+              indicators.bb.upper
+            )}</div>
+          </div>
+          <div class="indicator-card">
+            <div class="indicator-name">BB Lower</div>
+            <div class="indicator-value">$${formatPrice(
+              indicators.bb.lower
+            )}</div>
+          </div>
+        `;
+        }
+
+        if (analysis.atr) {
+          html += `
+          <div class="indicator-card">
+            <div class="indicator-name">ATR (14)</div>
+            <div class="indicator-value">$${formatPrice(analysis.atr)}</div>
+          </div>
+        `;
+        }
+
+        if (indicators.stochRsi !== undefined) {
+          html += `
+          <div class="indicator-card">
+            <div class="indicator-name">Stoch RSI</div>
+            <div class="indicator-value">${indicators.stochRsi.toFixed(1)}</div>
+          </div>
+        `;
+        }
+
+        grid.innerHTML = html;
+      }
+
+      // Change interval
+      function changeInterval(interval) {
+        selectedInterval = interval;
+        if (selectedToken) {
+          analyzeToken(selectedToken, interval);
+        }
+      }
+
+      // Scan best signals
+      async function scanBestSignals() {
+        if (isScanning) return;
+        isScanning = true;
+
+        const btn = document.getElementById("scanBtn");
+        const list = document.getElementById("recommendationsList");
+
+        btn.disabled = true;
+        btn.classList.add("loading");
+        btn.innerHTML = `
+        <i data-lucide="loader-2" style="width: 20px; height: 20px;"></i>
+        Scanning...
+      `;
+        lucide.createIcons();
+
+        list.innerHTML = `
+        <div class="skeleton" style="height: 70px; margin-bottom: 12px;"></div>
+        <div class="skeleton" style="height: 70px; margin-bottom: 12px;"></div>
+        <div class="skeleton" style="height: 70px;"></div>
+      `;
+
+        try {
+          const res = await fetch("/api/scan");
+          const data = await res.json();
+
+          if (data.signals && data.signals.length > 0) {
+            renderRecommendations(data.signals.slice(0, 5));
+
+            // Add chat message
+            addChatMessage(
+              "bot",
+              `🎯 Ditemukan ${data.signals.length} sinyal dari ${data.totalScanned} pair yang dianalisis!`
+            );
+          } else {
+            list.innerHTML = `
+            <div class="empty-state" style="padding: 30px;">
+              <i data-lucide="clock" style="width: 40px; height: 40px; color: var(--warning);"></i>
+              <h3>Tidak Ada Sinyal</h3>
+              <p>Pasar sedang sideways. Coba lagi nanti.</p>
+            </div>
+          `;
+            lucide.createIcons();
+
+            addChatMessage(
+              "bot",
+              "⏳ Tidak ada sinyal kuat saat ini. Pasar mungkin sedang konsolidasi."
+            );
+          }
+        } catch (err) {
+          console.error("Scan error:", err);
+          list.innerHTML = `
+          <div class="empty-state" style="padding: 30px;">
+            <i data-lucide="alert-circle" style="width: 40px; height: 40px; color: var(--danger);"></i>
+            <h3>Error</h3>
+            <p>Gagal melakukan scanning</p>
+          </div>
+        `;
+          lucide.createIcons();
+          showToast("Gagal melakukan scanning", "error");
+        } finally {
+          isScanning = false;
+          btn.disabled = false;
+          btn.classList.remove("loading");
+          btn.innerHTML = `
+          <i data-lucide="radar" style="width: 20px; height: 20px;"></i>
+          Scan Sinyal Terbaik
+        `;
+          lucide.createIcons();
+        }
+      }
+
+      // Render recommendations
+      function renderRecommendations(signals) {
+        const list = document.getElementById("recommendationsList");
+
+        list.innerHTML = signals
+          .map((sig) => {
+            const symbol = sig.symbol.replace("USDT", "");
+            const signalClass = sig.signal.toLowerCase();
+            const signalIcon = sig.signal === "BUY" ? "🚀" : "📉";
+
+            return `
+          <div class="rec-item ${signalClass}" onclick="selectToken('${
+              sig.symbol
+            }')">
+            <div class="rec-info">
+              <div class="rec-icon">${symbol.substring(0, 3)}</div>
+              <div class="rec-details">
+                <h4>${symbol} ${signalIcon}</h4>
+                <span>${sig.strategy.toUpperCase()} • ${
+              sig.confidence
+            }% confidence</span>
+              </div>
+            </div>
+            <div class="rec-stats">
+              <div class="rec-rr">1:${sig.riskRewardRatio}</div>
+              <div class="rec-confidence">+${sig.profitPercent}% / -${
+              sig.lossPercent
+            }%</div>
+            </div>
+          </div>
+        `;
+          })
+          .join("");
+      }
+
+      // Chat functions
+      function addChatMessage(type, content) {
+        const container = document.getElementById("chatMessages");
+        const msgDiv = document.createElement("div");
+        msgDiv.className = `chat-message ${type}`;
+        msgDiv.innerHTML = content;
+        container.appendChild(msgDiv);
+        container.scrollTop = container.scrollHeight;
+      }
+
+      async function sendChatMessage() {
+        const input = document.getElementById("chatInput");
+        const message = input.value.trim();
+
+        if (!message) return;
+
+        addChatMessage("user", message);
+        input.value = "";
+
+        try {
+          const res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message, symbol: selectedToken }),
+          });
+
+          const data = await res.json();
+
+          if (data.type === "recommendations" && data.content.recommendations) {
+            addChatMessage("bot", data.content.message);
+            renderRecommendations(data.content.recommendations);
+          } else {
+            addChatMessage("bot", data.content);
+          }
+        } catch (err) {
+          addChatMessage(
+            "bot",
+            "❌ Maaf, terjadi kesalahan. Silakan coba lagi."
+          );
+        }
+      }
+
+      function sendQuickMessage(msg) {
+        document.getElementById("chatInput").value = msg;
+        sendChatMessage();
+      }
+
+      function handleChatKeypress(e) {
+        if (e.key === "Enter") {
+          sendChatMessage();
+        }
+      }
+
+      // Utilities
+      function formatPrice(price) {
+        if (!price) return "0";
+        if (price >= 1000)
+          return price.toLocaleString("en-US", { maximumFractionDigits: 2 });
+        if (price >= 1) return price.toFixed(4);
+        if (price >= 0.01) return price.toFixed(6);
+        return price.toFixed(8);
+      }
+
+      function showToast(message, type = "success") {
+        const toast = document.getElementById("toast");
+        toast.className = `toast ${type} show`;
+        toast.innerHTML = `
+        <i data-lucide="${
+          type === "success" ? "check-circle" : "alert-circle"
+        }" 
+           style="width: 20px; height: 20px; color: var(--${
+             type === "success" ? "success" : "danger"
+           });"></i>
+        <span>${message}</span>
+      `;
+        lucide.createIcons();
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
